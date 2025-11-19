@@ -1,0 +1,220 @@
+.
+
+📘 Scalable Web App — Full Stack Assignment (React + Node + MongoDB)
+
+A fully functional, scalable web application built as part of a Frontend Developer Internship Assignment.
+The project includes JWT authentication, protected routes, CRUD operations, a user dashboard, and a clean UI built with React + Tailwind CSS.
+Built with production scalability and clean architecture in mind.
+
+🚀 Tech Stack
+Frontend
+
+React (Vite)
+
+Tailwind CSS
+
+React Router DOM
+
+Axios
+
+JWT Authentication
+
+ES Modules (Node 22 Compatible)
+
+Backend
+
+Node.js + Express
+
+MongoDB + Mongoose
+
+JWT Authentication
+
+bcrypt password hashing
+
+Express Validator
+
+MVC folder structure
+
+🔐 Core Features
+Authentication
+
+User Registration with validation
+
+Login with JWT
+
+Secure password hashing (bcryptjs)
+
+Auto-login on refresh (token validation)
+
+Logout flow
+
+Protected API routes
+
+Dashboard
+
+View all notes (CRUD entity)
+
+Search notes by text
+
+Filter pinned notes
+
+Pagination support
+
+Create/Edit/Delete notes
+
+Responsive UI
+
+Profile Management
+
+View profile
+
+Update name
+
+Token-based identity
+
+📁 Project Structure
+scalable-webapp/
+│
+├── backend/              # Node.js API
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── validators/
+│   ├── config/
+│   ├── server.js
+│   └── .env
+│
+└── frontend/             # React Vite Frontend
+    ├── src/
+    │   ├── api/
+    │   ├── components/
+    │   ├── pages/
+    │   ├── App.jsx
+    │   └── main.jsx
+    ├── index.html
+    ├── .env
+    ├── tailwind.config.cjs
+    └── postcss.config.cjs
+
+⚙️ Backend Setup
+1. Navigate to backend
+cd backend
+
+2. Install dependencies
+npm install
+
+3. Configure environment variables
+
+Create .env:
+
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/scalable_webapp
+JWT_SECRET=supersecretjwtkey
+JWT_EXPIRES_IN=7d
+
+4. Start the server
+npm run dev
+
+
+The server runs at:
+
+👉 http://localhost:5000
+
+Health check: /api/health
+
+💻 Frontend Setup
+1. Navigate to frontend
+cd frontend
+
+2. Install dependencies
+npm install
+
+3. Create .env file
+VITE_API_BASE=http://localhost:5000/api
+
+4. Start the app
+npm run dev
+
+
+Frontend runs at:
+
+👉 http://localhost:3000/
+
+🔥 API Endpoints
+Auth
+Method	Endpoint	Description
+POST	/api/auth/register	Create new user
+POST	/api/auth/login	Login & receive JWT
+Profile
+Method	Endpoint	Description
+GET	/api/profile	Get logged-in user info
+PUT	/api/profile	Update user profile
+Notes (CRUD Entity)
+Method	Endpoint	Description
+POST	/api/notes	Create new note
+GET	/api/notes	List/search notes
+GET	/api/notes/:id	Get a single note
+PUT	/api/notes/:id	Update note
+DELETE	/api/notes/:id	Delete note
+
+
+🧪 Postman Collection
+
+A Postman collection is included in the repository:
+
+postman_collection.json
+
+
+Import it to instantly test all APIs.
+
+🛡 Security Practices Used
+
+JWT-based authentication
+
+Bcrypt password hashing
+
+Protected API routes
+
+Input validation using express-validator
+
+Sanitized user inputs
+
+No sensitive data in responses
+
+Modular folder structure for scalable backend
+
+🌐 Scaling the App (Production Level)
+Frontend
+
+Host static build on Vercel / Netlify / S3 + CloudFront
+
+Use lazy-loading for routes
+
+Move JWT to httpOnly cookies for stronger security
+
+Backend
+
+Deploy Node server on Render / Railway / AWS / DigitalOcean
+
+Use a managed MongoDB Atlas cluster
+
+Add:
+
+Rate limiting (express-rate-limit)
+
+Logging (winston/morgan)
+
+CORS domain restrictions
+
+Reverse proxy (NGINX)
+
+Infrastructure
+
+Containerize with Docker
+
+Use docker-compose in development
+
+CI/CD with GitHub Actions
+
+Horizontal scaling with Kubernetes or AWS ECS
